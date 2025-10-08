@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal, OnInit } from '@angular/core';
+import { loadCart } from './store';
+import { Store } from '@ngrx/store';
+import { MainLayout } from './layout/mainlayout/main-layout';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
+  selector: 'ecom-root',
+  imports: [MainLayout],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('ecommerce-app');
+  private store = inject(Store);
+
+  ngOnInit() {
+    this.store.dispatch(loadCart());
+  }
 }

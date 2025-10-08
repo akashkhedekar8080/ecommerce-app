@@ -1,0 +1,54 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to Our E-commerce Store</h1>
+      <p>Discover amazing products at unbeatable prices!</p>
+      <button mat-raised-button color="primary" (click)="viewAllProducts()" class="shop-now-btn">
+        <mat-icon>shopping_bag</mat-icon>
+        Shop Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="featured-section">
+    <h2>Featured Products</h2>
+    <p class="subtitle">Check out our hand-picked selection</p>
+
+    @if (loading()) {
+      <div class="loading-state">
+        <mat-spinner></mat-spinner>
+        <p>Loading products...</p>
+      </div>
+    } @else {
+      <div class="featured-grid">
+        @for (product of featuredProducts(); track product.id) {
+          <mat-card class="product-card">
+            <div class="product-image-container">
+              <img mat-card-image [src]="product.image" [alt]="product.title" />
+            </div>
+            <mat-card-content>
+              <h3 class="product-title">{{ product.title }}</h3>
+              <p class="product-price">₹{{ product.price | number: '1.2-2' }}</p>
+            </mat-card-content>
+            <mat-card-actions>
+              <button mat-raised-button color="primary" (click)="addToCart(product)">
+                <mat-icon>add_shopping_cart</mat-icon>
+                Add to Cart
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+
+      <!-- View All Button -->
+      <div class="view-all-container">
+        <button mat-raised-button color="primary" (click)="viewAllProducts()" class="view-all-btn">
+          <mat-icon>arrow_forward</mat-icon>
+          View All Products
+        </button>
+      </div>
+    }
+  </section>
+</div>

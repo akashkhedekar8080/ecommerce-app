@@ -1,0 +1,66 @@
+<div class="container">
+  <div class="view-toggle">
+    <button mat-icon-button (click)="toggleView()" [class.active]="isGridView()">
+      <mat-icon>grid_view</mat-icon>
+    </button>
+    <button mat-icon-button (click)="toggleView()" [class.active]="!isGridView()">
+      <mat-icon>view_list</mat-icon>
+    </button>
+  </div>
+
+  @if (isGridView()) {
+    <mat-grid-list cols="1" rowHeight="400px" gutterSize="16px" class="grid-view">
+      @for (product of products(); track product.id) {
+        <mat-grid-tile>
+          <mat-card class="product-card">
+            <img mat-card-image [src]="product.image" [alt]="product.title" class="product-image" />
+            <mat-card-content>
+              <h3 mat-card-title>{{ product.title }}</h3>
+              <p mat-card-subtitle class="price">₹{{ product.price | number: '1.2-2' }}</p>
+              <p class="description">{{ product.description }}</p>
+            </mat-card-content>
+            <mat-card-actions>
+              <button mat-raised-button color="primary" (click)="addToCart(product)">
+                <mat-icon>add_shopping_cart</mat-icon>
+                Add to Cart
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </mat-grid-tile>
+      }
+    </mat-grid-list>
+  } @else {
+    <div class="list-view">
+      @for (product of products(); track product.id) {
+        <mat-card class="product-card list-card">
+          <div class="product-content">
+            <img [src]="product.image" [alt]="product.title" class="product-image-small" />
+            <div class="product-details">
+              <h3 mat-card-title>{{ product.title }}</h3>
+              <p mat-card-subtitle class="price">₹{{ product.price | number: '1.2-2' }}</p>
+              <p class="description">{{ product.description }}</p>
+            </div>
+            <div class="product-actions">
+              <button mat-raised-button color="primary" (click)="addToCart(product)">
+                <mat-icon>add_shopping_cart</mat-icon>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </mat-card>
+      }
+    </div>
+  }
+
+  @if (totalProducts() > 5) {
+    <mat-paginator
+      [length]="totalProducts()"
+      [pageSize]="pageSize()"
+      [pageIndex]="currentPage()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+    >
+    </mat-paginator>
+  }
+</div>

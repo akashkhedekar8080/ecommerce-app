@@ -1,0 +1,30 @@
+<mat-toolbar color="primary" class="toolbar">
+  @if (headerConfig().showHomeButton) {
+    <button mat-icon-button (click)="navigateToHome()" class="nav-button" aria-label="Go to home">
+      <mat-icon>home</mat-icon>
+    </button>
+  }
+  @if (headerConfig().showBackButton) {
+    <button mat-icon-button (click)="navigateBack()" class="nav-button" aria-label="Go Back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+  }
+  <span class="toolbar-title">{{ headerConfig().title }}</span>
+  <span class="spacer"></span>
+  @if (headerConfig().showCartButton) {
+    <button
+      mat-icon-button
+      (click)="navigateToCart()"
+      class="cart-button"
+      aria-label="View Shopping Cart"
+    >
+      <mat-icon
+        [matBadge]="cartTotal()"
+        [matBadgeHidden]="cartTotal() === 0"
+        aria-hidden="false"
+        matBadgeColor="accent"
+        >shopping_cart</mat-icon
+      >
+    </button>
+  }
+</mat-toolbar>

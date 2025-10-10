@@ -4,15 +4,13 @@ import { environment } from '../../../environments/environment';
 import { INTERCEPTOR_CONFIG } from '../constants/api.constant';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-   const startTime = Date.now();
+  const startTime = Date.now();
   const token = localStorage.getItem('ecommerce_token');
 
   let modifiedReq = req;
 
   // Check if this URL should skip auth
-  const shouldSkipAuth = INTERCEPTOR_CONFIG.SKIP_AUTH_URLS.some(url =>
-    req.url.includes(url)
-  );
+  const shouldSkipAuth = INTERCEPTOR_CONFIG.SKIP_AUTH_URLS.some((url) => req.url.includes(url));
 
   // Add auth token if exists AND not in skip list
   if (token && !shouldSkipAuth) {
@@ -47,6 +45,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (!environment.production) {
         console.log(`Completed in ${duration}ms:`, modifiedReq.url);
       }
-    })
+    }),
   );
 };

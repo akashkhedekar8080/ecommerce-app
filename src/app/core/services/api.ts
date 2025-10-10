@@ -79,24 +79,6 @@ export class Api {
     );
   }
 
-  downloadFile(url: string): Observable<Blob> {
-    return this.http.get(url, { responseType: 'blob' }).pipe(
-      timeout(60000), // 60 seconds for file downloads
-      catchError((error) => this.handleError(error)),
-    );
-  }
-
-  uploadFile<T>(url: string, formData: FormData): Observable<T> {
-    return this.http
-      .post<T>(url, formData, {
-        reportProgress: true,
-      })
-      .pipe(
-        timeout(120000), // 2 minutes for file uploads
-        catchError((error) => this.handleError(error)),
-      );
-  }
-
   buildParams(params: Record<string, string | number | boolean>): HttpParams {
     let httpParams = new HttpParams();
 

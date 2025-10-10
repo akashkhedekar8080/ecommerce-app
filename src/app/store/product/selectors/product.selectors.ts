@@ -26,11 +26,4 @@ export const selectProductsError = createSelector(selectProductState, (state) =>
 
 export const selectProductCount = createSelector(selectAllProducts, (products) => products.length);
 
-export const selectFilteredProducts = createSelector(
-  selectAllProducts,
-  selectSelectedCategory,
-  (products, category) => {
-    if (!category) return products;
-    return products.filter((p) => p.category === category);
-  },
-);
+

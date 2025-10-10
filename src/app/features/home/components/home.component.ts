@@ -8,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Store } from '@ngrx/store';
-import { addToCart, saveCart } from '../../../store/cart/actions/cart.actions';
+import { addToCart } from '../../../store/cart/actions/cart.actions';
 import { NotificationService } from '../../../core/services/notification.service';
 import { Product } from '../../products/models/product.model';
 import { toSignal } from '@angular/core/rxjs-interop';

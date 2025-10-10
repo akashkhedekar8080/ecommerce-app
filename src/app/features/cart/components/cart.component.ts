@@ -10,7 +10,11 @@ import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 
 import { CartItem } from '../../../core/models/cart.model';
-import { removeFromCart, updateQuantity } from '../../../store/cart/actions/cart.actions';
+import {
+  removeFromCart,
+  incrementQuantity,
+  decrementQuantity,
+} from '../../../store/cart/actions/cart.actions';
 import {
   selectCartItemCount,
   selectCartItems,
@@ -44,9 +48,8 @@ export class CartComponent {
 
   incrementQuantity(item: CartItem) {
     this.store.dispatch(
-      updateQuantity({
+      incrementQuantity({
         productId: item.product.id,
-        quantity: item.quantity + 1,
       }),
     );
   }
@@ -54,9 +57,8 @@ export class CartComponent {
   decrementQuantity(item: CartItem) {
     if (item.quantity > 1) {
       this.store.dispatch(
-        updateQuantity({
+        decrementQuantity({
           productId: item.product.id,
-          quantity: item.quantity - 1,
         }),
       );
     }

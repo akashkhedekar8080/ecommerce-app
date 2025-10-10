@@ -1,18 +1,17 @@
-import { Component, computed, signal, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 
 import { Product } from '../models/product.model';
 import { ProductService } from '../services/product';
-import { addToCart, saveCart } from '../../../store/cart/actions/cart.actions';
+import { addToCart } from '../../../store/cart/actions/cart.actions';
 import { NotificationService } from '../../../core/services/notification.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'ecom-product-list',
@@ -24,41 +23,32 @@ import { NotificationService } from '../../../core/services/notification.service
     MatIconModule,
     MatPaginatorModule,
     MatGridListModule,
-    MatSnackBarModule,
     RouterModule,
   ],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.scss'],
 })
-export class ProductListComponent {
-  private isGridViewSignal = signal(true);
-  private currentPageSignal = signal(0);
-  private pageSizeSignal = signal(5);
-  private productsSignal = signal<Product[]>([]);
-  private totalProductsSignal = signal(0);
+export class ProductListComponent implements OnInit {
+  isGridView = signal(true);
+  currentPage = signal(0);
+  pageSize = signal(5);
+  products = signal<Product[]>([]);
+  totalProducts = signal(0);
 
   private productService = inject(ProductService);
   private store = inject(Store);
   private notificationService = inject(NotificationService);
 
-  constructor() {
+  ngOnInit(): void {
     this.loadProducts();
   }
-
-  // Computed signals
-  isGridView = computed(() => this.isGridViewSignal());
-  currentPage = computed(() => this.currentPageSignal());
-  pageSize = computed(() => this.pageSizeSignal());
-  products = computed(() => this.productsSignal());
-  totalProducts = computed(() => this.totalProductsSignal());
-
   toggleView() {
-    this.isGridViewSignal.set(!this.isGridViewSignal());
+    this.isGridView.update((view) => !view);
   }
 
   onPageChange(event: PageEvent) {
-    this.currentPageSignal.set(event.pageIndex);
-    this.pageSizeSignal.set(event.pageSize);
+    this.currentPage.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
     this.loadProducts();
   }
 
@@ -68,15 +58,14 @@ export class ProductListComponent {
         page: this.currentPage() + 1,
         limit: this.pageSize(),
       })
-      .subscribe((response: { products: Product[]; total: number }) => {
-        this.productsSignal.set(response.products);
-        this.totalProductsSignal.set(response.total);
+      .subscribe((response) => {
+        this.products.set(response.products);
+        this.totalProducts.set(response.total);
       });
   }
 
   addToCart(product: Product) {
     this.store.dispatch(addToCart({ product }));
-    this.store.dispatch(saveCart());
     this.notificationService.showSuccess(`${product.title} added to cart!`);
   }
 }

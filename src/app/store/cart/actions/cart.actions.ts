@@ -33,4 +33,3 @@ export const clearCart = createAction('[Cart Page] Clear Cart');
 
 // Load / Save cart (for persistence)
 export const loadCart = createAction('[App Init] Load Cart');
-export const saveCart = createAction('[Cart] Save Cart');

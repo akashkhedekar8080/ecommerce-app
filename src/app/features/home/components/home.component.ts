@@ -43,7 +43,6 @@ export class HomeComponent implements OnInit {
   }
   addToCart(product: Product): void {
     this.store.dispatch(addToCart({ product }));
-    this.store.dispatch(saveCart());
     this.notificationService.showSuccess(`${product.title} added to cart!`);
   }
   viewAllProducts(): void {

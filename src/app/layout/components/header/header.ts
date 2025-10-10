@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -7,7 +7,6 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { Store } from '@ngrx/store';
 import { selectCartItemCount } from '../../../store';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { filter, map } from 'rxjs';
 import { HeaderConfig } from '../../../core/models/header-config.model';
 
 @Component({

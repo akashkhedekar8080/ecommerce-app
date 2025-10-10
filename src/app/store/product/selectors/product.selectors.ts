@@ -8,9 +8,25 @@ export const selectAllProducts = createSelector(
   (state: ProductState) => state.products,
 );
 
+export const selectCartProducts = createSelector(selectProductState, (state: ProductState) =>
+  state.products.filter((product) => (product.quantity || 0) > 0),
+);
+export const selectCartProductsTotal = createSelector(selectCartProducts, (product) =>
+  product.reduce((total, i) => (total += (i.quantity || 0) * i.price), 0),
+);
+export const selectCartProductsTotalCount = createSelector(
+  selectCartProducts,
+  (product) => product.length,
+);
+
 export const selectSelectedProduct = createSelector(
   selectProductState,
   (state) => state.selectedProduct,
+);
+
+export const selectTotalProdcutCount = createSelector(
+  selectProductState,
+  (state: ProductState) => state.products.length,
 );
 
 export const selectCategories = createSelector(selectProductState, (state) => state.categories);
@@ -25,5 +41,3 @@ export const selectProductsLoading = createSelector(selectProductState, (state) 
 export const selectProductsError = createSelector(selectProductState, (state) => state.error);
 
 export const selectProductCount = createSelector(selectAllProducts, (products) => products.length);
-
-

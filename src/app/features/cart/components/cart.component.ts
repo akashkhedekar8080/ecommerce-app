@@ -22,6 +22,12 @@ import {
 } from '../../../store/cart/selectors/cart.selectors';
 import { NotificationService } from '../../../core/services/notification.service';
 import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  removeCartProductCart,
+  selectCartProducts,
+  selectCartProductsTotal,
+  selectCartProductsTotalCount,
+} from '../../../store';
 
 @Component({
   selector: 'ecom-cart',
@@ -42,9 +48,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class CartComponent {
   private store = inject(Store);
   private notificationService = inject(NotificationService);
-  readonly cartItems = toSignal(this.store.select(selectCartItems), { initialValue: [] });
-  readonly cartTotal = toSignal(this.store.select(selectCartTotalValue), { initialValue: 0 });
-  readonly totalItems = toSignal(this.store.select(selectCartItemCount), { initialValue: 0 });
+  readonly cartItems = toSignal(this.store.select(selectCartProducts), { initialValue: [] });
+  readonly cartTotal = toSignal(this.store.select(selectCartProductsTotal), { initialValue: 0 });
+  readonly totalItems = toSignal(this.store.select(selectCartProductsTotalCount), {
+    initialValue: 0,
+  });
 
   incrementQuantity(item: CartItem) {
     this.store.dispatch(
@@ -65,10 +73,10 @@ export class CartComponent {
   }
 
   removeFromCart(productId: number) {
-    const item = this.cartItems().find((item) => item.product.id === productId);
-    this.store.dispatch(removeFromCart({ productId }));
+    const item = this.cartItems().find((item) => item.id === productId);
+    this.store.dispatch(removeCartProductCart({ productId }));
     if (item) {
-      this.notificationService.showInfo(`${item.product.title} removed from cart`);
+      this.notificationService.showInfo(`${item.title} removed from cart`);
     }
   }
 }

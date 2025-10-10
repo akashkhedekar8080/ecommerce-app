@@ -12,6 +12,15 @@ import { ProductService } from '../services/product';
 import { addToCart } from '../../../store/cart/actions/cart.actions';
 import { NotificationService } from '../../../core/services/notification.service';
 import { CommonModule } from '@angular/common';
+import {
+  addToProductCart,
+  decrementQuantityProductCart,
+  incrementQuantityProductCart,
+  loadProducts,
+  selectAllProducts,
+  selectTotalProdcutCount,
+} from '../../../store';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'ecom-product-list',
@@ -32,11 +41,10 @@ export class ProductListComponent implements OnInit {
   isGridView = signal(true);
   currentPage = signal(0);
   pageSize = signal(5);
-  products = signal<Product[]>([]);
-  totalProducts = signal(0);
-
-  private productService = inject(ProductService);
   private store = inject(Store);
+  products = toSignal(this.store.select(selectAllProducts), { initialValue: [] });
+  totalProducts = toSignal(this.store.select(selectTotalProdcutCount), { initialValue: 0 });
+
   private notificationService = inject(NotificationService);
 
   ngOnInit(): void {
@@ -53,19 +61,19 @@ export class ProductListComponent implements OnInit {
   }
 
   private loadProducts() {
-    this.productService
-      .getProducts({
-        page: this.currentPage() + 1,
-        limit: this.pageSize(),
-      })
-      .subscribe((response) => {
-        this.products.set(response.products);
-        this.totalProducts.set(response.total);
-      });
+    this.store.dispatch(loadProducts());
   }
 
   addToCart(product: Product) {
-    this.store.dispatch(addToCart({ product }));
+    this.store.dispatch(addToProductCart({ productId: product.id }));
     this.notificationService.showSuccess(`${product.title} added to cart!`);
+  }
+  incrementQuantity(product: Product) {
+    this.store.dispatch(incrementQuantityProductCart({ productId: product.id }));
+    this.notificationService.showSuccess(`${product.title} increment  quantity to cart!`);
+  }
+  decrementQuantity(product: Product) {
+    this.store.dispatch(decrementQuantityProductCart({ productId: product.id }));
+    this.notificationService.showSuccess(`${product.title} decrement quantity  to cart!`);
   }
 }

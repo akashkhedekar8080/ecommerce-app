@@ -44,3 +44,20 @@ export const setSelectedCategory = createAction(
   '[Product List] Set Selected Category',
   props<{ category: string }>(),
 );
+
+export const addToProductCart = createAction(
+  '[Product list] add product to cart',
+  props<{ productId: number }>(),
+);
+export const incrementQuantityProductCart = createAction(
+  '[Product list] increment quantity product to cart',
+  props<{ productId: number }>(),
+);
+export const decrementQuantityProductCart = createAction(
+  '[Product list] decrement quantity product to cart',
+  props<{ productId: number }>(),
+);
+export const removeCartProductCart = createAction(
+  '[Product list] remove from product  cart',
+  props<{ productId: number }>(),
+);

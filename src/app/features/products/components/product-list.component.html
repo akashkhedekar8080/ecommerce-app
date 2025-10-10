@@ -20,10 +20,22 @@
               <p class="description">{{ product.description }}</p>
             </mat-card-content>
             <mat-card-actions>
-              <button mat-raised-button color="primary" (click)="addToCart(product)">
-                <mat-icon>add_shopping_cart</mat-icon>
-                Add to Cart
-              </button>
+              @if ((product?.quantity || 0) == 0) {
+                <button mat-raised-button color="primary" (click)="addToCart(product)">
+                  <mat-icon>add_shopping_cart</mat-icon>
+                  Add to Cart
+                </button>
+              } @else {
+                <div class="quantity-grid">
+                  <button mat-icon-button color="primary" (click)="incrementQuantity(product)">
+                    <mat-icon>add</mat-icon>
+                  </button>
+                  <div class="spacer">{{ product.quantity }}</div>
+                  <button mat-icon-button color="primary" (click)="decrementQuantity(product)">
+                    <mat-icon>remove</mat-icon>
+                  </button>
+                </div>
+              }
             </mat-card-actions>
           </mat-card>
         </mat-grid-tile>
@@ -41,10 +53,22 @@
               <p class="description">{{ product.description }}</p>
             </div>
             <div class="product-actions">
-              <button mat-raised-button color="primary" (click)="addToCart(product)">
-                <mat-icon>add_shopping_cart</mat-icon>
-                Add to Cart
-              </button>
+              @if ((product?.quantity || 0) == 0) {
+                <button mat-raised-button color="primary" (click)="addToCart(product)">
+                  <mat-icon>add_shopping_cart</mat-icon>
+                  Add to Cart
+                </button>
+              } @else {
+                <div class="quantity">
+                  <button mat-icon-button color="primary" (click)="incrementQuantity(product)">
+                    <mat-icon>add</mat-icon>
+                  </button>
+                  <div class="spacer">{{ product.quantity }}</div>
+                  <button mat-icon-button color="primary" (click)="decrementQuantity(product)">
+                    <mat-icon>remove</mat-icon>
+                  </button>
+                </div>
+              }
             </div>
           </div>
         </mat-card>
